@@ -285,5 +285,119 @@
     "readMore": "Read more ({count} more)",
     "goToArticleAria": "Go to article {index} of {total}",
     "swipeHint": "Swipe"
+  },
+  "CustomWebsites": {
+    "hero": {
+      "badge": "01. Custom Website Development",
+      "titleLine1": "Bespoke Websites Built",
+      "titleLine2": "<highlight>From Scratch For Your Brand</highlight>",
+      "subtitle": "Landing pages, wedding websites, and personal portfolios crafted with intentional layout, fast performance, and responsive design across every screen.",
+      "galleryAriaLabel": "Showcase of custom website projects",
+      "callouts": {
+        "left": "Zero generic templates",
+        "right": "Clear packages & timelines"
+      },
+      "cta": {
+        "primary": "Get Started",
+        "secondary": "View Portfolio"
+      }
+    },
+    "testimonials": {
+      "mosaicAriaLabel": "Client moments and creative workspaces",
+      "badge": "Testimonials",
+      "title": "Trusted by creatives and leaders <muted>from various industries</muted>",
+      "items": {
+        "landingClient": {
+          "quote": "Our landing page was delivered on schedule with a clear structure and fast performance that improved inquiry conversions right away.",
+          "author": "Aram P.",
+          "role": "Startup Founder"
+        },
+        "weddingCouple": {
+          "quote": "Our digital wedding invitation matched our palette seamlessly, complete with map directions, schedule, and effortless guest RSVPs.",
+          "author": "Mariam & David",
+          "role": "Wedding Website Clients"
+        },
+        "portfolioClient": {
+          "quote": "My portfolio finally showcases my work the right way—clean visual hierarchy, smooth mobile layout, and easy updates whenever I ship new projects.",
+          "author": "Nare S.",
+          "role": "Art Director & Designer"
+        }
+      }
+    },
+    "faq": {
+      "index": "02.",
+      "title": "Frequently Asked Questions",
+      "subtitle": "Key details about our workflow, delivery timelines, and what each package includes.",
+      "items": {
+        "websiteTypes": {
+          "question": "What types of websites do you build?",
+          "answer": "We focus on three main types: <strong>Landing Pages</strong> (to convert visitors around an offer or service), <strong>Wedding Websites</strong> (digital invitations with RSVP, map, and full day schedule), and <strong>Personal Portfolios</strong> (for specialists, creatives, and consultants)."
+        },
+        "turnaround": {
+          "question": "How long does it take to build a website?",
+          "landing": "<strong>Landing Page:</strong> 5–10 days",
+          "wedding": "<strong>Wedding Website:</strong> 1–2 weeks",
+          "portfolio": "<strong>Personal Portfolio:</strong> 1.5–3 weeks"
+        },
+        "choosingPackage": {
+          "question": "How do I choose the right package?",
+          "answer": "Review the deliverables and timelines for each package and select the one that fits your goal to prefill the inquiry form, or reach out directly for a consultation."
+        },
+        "mobileResponsive": {
+          "question": "Are the websites mobile-friendly?",
+          "answer": "Yes. Every package includes responsive adaptation for mobile, tablet, and desktop so visitors get a smooth experience on any screen."
+        },
+        "socialLinks": {
+          "question": "Can I add direct contact links to social media or messengers?",
+          "answer": "Yes. Depending on the package, we can add direct buttons or a contact section for Instagram, WhatsApp, and Telegram, along with phone and map links."
+        },
+        "weddingFeatures": {
+          "question": "What features are included in a wedding website?",
+          "answer": "A wedding website includes a theme- and palette-matched design, date, time, and map location, countdown timer, guest RSVP (attending / not attending), schedule, dress code, photo gallery, music, and easy link sharing without print or delivery costs."
+        }
+      }
+    },
+    "advantages": {
+      "badge": "Why Own a Website",
+      "title": "Beyond Instagram: <highlight>your own space and lasting trust</highlight>",
+      "subtitle": "Social media is great for discovery, while a dedicated website gives you structure, ownership, and a clear path from interest to action.",
+      "cards": {
+        "beyondInstagram": {
+          "fromLabel": "Instagram Page",
+          "toLabel": "Own Website",
+          "pills": {
+            "offers": "Clear Offers",
+            "pricing": "Transparent Scope",
+            "proof": "Social Proof"
+          },
+          "title": "More than a feed and a single bio link",
+          "description": "On Instagram, key details get buried in posts and stories. A website organizes your value proposition, case studies, FAQs, and calls to action in one focused flow."
+        },
+        "ownAsset": {
+          "title": "An asset you truly own",
+          "description": "Platform reach drops and algorithm shifts don't erase your hub—your domain and website stay yours.",
+          "domainBadge": "yourbrand.am"
+        },
+        "searchDiscovery": {
+          "title": "Discoverable in search",
+          "description": "Prospective clients and guests often search directly on Google—a website lets you show up clearly beyond social feeds.",
+          "queries": {
+            "landing": "custom landing page",
+            "portfolio": "personal portfolio"
+          }
+        },
+        "directConversion": {
+          "title": "Frictionless inquiries",
+          "description": "Visitors get full context upfront and connect via WhatsApp, Telegram, or an inquiry form without back-and-forth.",
+          "channelHint": "Direct contact & forms"
+        },
+        "fastTrust": {
+          "title": "First impressions that build confidence",
+          "description": "A tailored, fast-loading website signals credibility and helps visitors decide faster—whether you're converting leads, sharing a portfolio, or hosting a wedding invite.",
+          "metric": "24/7",
+          "metricLabel": "Structured & always accessible"
+        }
+      }
+    }
   }
 }

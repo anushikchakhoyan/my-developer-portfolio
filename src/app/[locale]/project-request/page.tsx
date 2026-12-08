@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import TopNav from "@/components/layout/TopNav";
-import CustomBuilds from "@/components/organisms/CustomBuilds";
+import ProjectRequests from "@/components/organisms/ProjectRequests";
 
 export default function ProjectRequest() {
     return (
@@ -15,7 +15,7 @@ export default function ProjectRequest() {
                         </div>
                     }
                 >
-                    <CustomBuilds />
+                    <ProjectRequests />
                 </Suspense>
             </main>
             <Footer />

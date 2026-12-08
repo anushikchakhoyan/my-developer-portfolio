@@ -3,17 +3,20 @@
 import { useTranslations } from "next-intl";
 import { BuildPackage } from "@/config/data";
 import { BsArrowDownRight, BsCheck2 } from "react-icons/bs";
+import clsx from "clsx";
 
 interface BuildPackageCardProps {
     pkg: BuildPackage;
     isSelected: boolean;
     onSelect: (pkg: BuildPackage) => void;
+    formTargetId?: string;
 }
 
 export function BuildPackageCard({
     pkg,
     isSelected,
     onSelect,
+    formTargetId = "contact",
 }: BuildPackageCardProps) {
     const t = useTranslations("packages");
     const slug = pkg.slug;
@@ -28,23 +31,35 @@ export function BuildPackageCard({
     const includedTitle = t(`${slug}.includedTitle`);
     const features = t.raw(`${slug}.features`) as string[];
 
+    const handleSelect = () => {
+        onSelect(pkg);
+
+        if (formTargetId) {
+            const formEl = document.getElementById(formTargetId);
+            if (formEl) {
+                formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }
+    };
+
     return (
         <article
-            onClick={() => onSelect(pkg)}
+            onClick={handleSelect}
             role="button"
             tabIndex={0}
             aria-pressed={isSelected}
             onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    onSelect(pkg);
+                    handleSelect();
                 }
             }}
-            className={`group flex flex-col justify-between rounded-lg border p-6 transition-all cursor-pointer ${
+            className={clsx(
+                "gradient-border-hover group flex flex-col justify-between rounded-lg border p-6 transition-all duration-200 cursor-pointer",
                 isSelected
-                    ? "border-(--color-primary) bg-(--color-surface-hover)"
-                    : "border-(--color-border) bg-(--color-surface) hover:border-(--color-primary) hover:bg-(--color-surface-hover)"
-            }`}
+                    ? "-translate-y-1 border-(--color-primary) bg-(--color-surface-hover) shadow-md"
+                    : "border-(--color-border) bg-(--color-surface) hover:-translate-y-1 hover:border-(--color-primary) hover:bg-(--color-surface-hover)"
+            )}
         >
             <div>
                 {/* Top Meta Row: Tag / Badge + Price & Turnaround Badges */}
@@ -102,7 +117,12 @@ export function BuildPackageCard({
                 <span>{isSelected ? selectedLabel : ctaLabel}</span>
                 <BsArrowDownRight
                     size={14}
-                    className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    className={clsx(
+                        "transition-transform duration-200",
+                        isSelected
+                            ? "translate-x-0.5 translate-y-0.5"
+                            : "group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    )}
                 />
             </div>
         </article>
