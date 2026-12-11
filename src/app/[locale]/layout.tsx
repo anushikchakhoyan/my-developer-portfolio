@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
+import SleepingCatLoader from "@/components/layout/SleepingCatLoader";
 
 import "../globals.css";
 
@@ -69,7 +72,9 @@ export default async function LocaleLayout({
         <html lang={locale} suppressHydrationWarning data-theme="dark" data-scroll-behavior="smooth" data-scribe-recorder-ready="true">
             <body suppressHydrationWarning className="antialiased selection:bg-(--color-primary) selection:text-black">
                 <NextIntlClientProvider messages={messages}>
-                    {children}
+                     <Suspense fallback={<SleepingCatLoader variant="fullscreen" />}>
+                        {children}
+                     </Suspense>
                 </NextIntlClientProvider>
             </body>
         </html>

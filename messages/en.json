@@ -62,6 +62,9 @@
     "builtWithLove": "Built with Love.",
     "backToTop": "Back to top"
   },
+  "loading": {
+    "status": "Preparing..."
+  },
   "sidebar": {
     "intro": "Intro",
     "aboutMe": "About me",

@@ -62,6 +62,9 @@
     "builtWithLove": "Ստեղծված է սիրով։",
     "backToTop": "Վերև"
   },
+  "loading": {
+    "status": "Բեռնվում է..."
+  },
   "sidebar": {
     "intro": "Սկիզբ",
     "aboutMe": "Իմ մասին",
@@ -287,7 +290,7 @@
     "swipeHint": "Քաշեք"
   },
   "CustomWebsites": {
-   "hero": {
+    "hero": {
       "badge": "01. Կայքերի անհատական պատրաստում",
       "titleLine1": "Բրենդային կայքեր՝",
       "titleLine2": "<highlight>զրոյից և ձեր ոճով</highlight>",
