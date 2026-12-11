@@ -23,7 +23,7 @@ interface FaqProps {
 export default function Faq({
   defaultOpenIndex = 0,
 }: FaqProps) {
-  const t = useTranslations("CustomWebsites.faq");
+  const t = useTranslations("projectRequest.faq");
   const [openIndex, setOpenIndex] = useState<number | null>(defaultOpenIndex);
 
   const toggleItem = (index: number) => {

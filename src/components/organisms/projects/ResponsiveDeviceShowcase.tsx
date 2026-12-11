@@ -30,7 +30,7 @@ function ScreenPreview({ src, alt, emptyLabel }: { src?: string; alt: string; em
 }
 
 export default function ResponsiveDeviceShowcase({ screenshots, fallbackImageUrl, websiteName }: ResponsiveDeviceShowcaseProps) {
-  const t = useTranslations("CustomWebsites.devices");
+  const t = useTranslations("projectRequest.devices");
   const name = screenshots?.websiteName ?? websiteName ?? t("defaultWebsiteName");
   const preview = (device: "desktop" | "tablet" | "mobile") => {
     const src = screenshots?.[device] ?? fallbackImageUrl;

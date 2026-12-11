@@ -1,20 +1,17 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 
-import { Button } from "@/components/primitives/Button";
 import { TopNav } from "@/components/layout/TopNav";
 import { SidebarNav } from "@/components/layout/SidebarNav";
 import { Footer } from "@/components/layout/Footer";
 
-import { TestimonialSlider } from "@/components/organisms/showcase/TestimonialSlider";
-import { AboutFocusCards } from "@/components/organisms/showcase/AboutFocusCards";
-import { CareerAccordion } from "@/components/organisms/showcase/CareerAccordion";
-import { TokenInspector } from "@/components/organisms/showcase/TokenInspector";
-import { ContactCard } from "@/components/organisms/showcase/ContactCard";
+import { Testimonials } from "@/components/organisms/showcase/Testimonials";
+import About from "@/components/organisms/showcase/About";
+import Career from "@/components/organisms/showcase/Career";
 import { Skills } from "@/components/organisms/showcase/Skills";
 import { Blog } from "@/components/organisms/showcase/Blog";
-
-import { CAREER_DATA, TESTIMONIALS_DATA } from "@/config/data";
+import Contact from "@/components/organisms/showcase/Contact";
+import Tokens from "@/components/organisms/showcase/Tokens";
+import Hero from "@/components/organisms/showcase/Hero";
 
 export default async function ShowcasePage({
     params,
@@ -36,24 +33,7 @@ export default async function ShowcasePage({
                     id="intro"
                     className="min-h-screen w-full flex flex-col justify-center items-center text-center px-6 pt-24 pb-16"
                 >
-                    <div className="max-w-5xl">
-                        <span className="font-mono text-sm tracking-[3px] text-(--color-accent) font-semibold mb-4 block">
-                            {t("hero.eyebrow")}
-                        </span>
-                        <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-serif text-(--color-text) mb-6 tracking-tight">
-                            {t("hero.titleLine1")} <br /> {t("hero.titleLine2")}
-                        </h1>
-                        <p className="text-base md:text-lg text-(--color-text-muted) mb-8 leading-relaxed max-w-3xl mx-auto">
-                            {t("hero.subtitle")}
-                        </p>
-                        <div className="flex flex-wrap gap-4 justify-center">
-                            <Link href="#contact">
-                                <Button variant="primary">
-                                    {t("hero.primaryCta")}
-                                </Button>
-                            </Link>
-                        </div>
-                    </div>
+                    <Hero />
                 </section>
 
                 {/* Slide 2: About Me */}
@@ -61,18 +41,7 @@ export default async function ShowcasePage({
                     id="about-me"
                     className="min-h-screen w-full flex flex-col justify-center items-center px-6 py-20"
                 >
-                    <div className="max-w-5xl w-full">
-                        <header className="mb-10 text-left">
-                            <span className="font-serif text-3xl text-(--color-primary) mr-2">02.</span>
-                            <h2 className="text-3xl md:text-4xl font-serif inline-block text-(--color-text)">
-                                {t("about.title")}
-                            </h2>
-                            <p className="text-md text-(--color-text-muted) mt-1">
-                                {t("about.subtitle")}
-                            </p>
-                        </header>
-                        <AboutFocusCards />
-                    </div>
+                    <About />
                 </section>
 
                 {/* Slide 3: Career Timeline */}
@@ -80,18 +49,7 @@ export default async function ShowcasePage({
                     id="career"
                     className="min-h-screen w-full flex flex-col justify-center items-center px-6 py-20"
                 >
-                    <div className="max-w-5xl w-full">
-                        <header className="mb-10 text-left">
-                            <span className="font-serif text-3xl text-(--color-primary) mr-2">03.</span>
-                            <h2 className="text-3xl md:text-4xl font-serif inline-block text-(--color-text)">
-                                {t("career.title")}
-                            </h2>
-                            <p className="text-md text-(--color-text-muted) mt-1">
-                                {t("career.subtitle")}
-                            </p>
-                        </header>
-                        <CareerAccordion items={CAREER_DATA} defaultOpenId="brainrocket" />
-                    </div>
+                    <Career />
                 </section>
 
                 {/* Slide 4: Testimonials */}
@@ -99,18 +57,7 @@ export default async function ShowcasePage({
                     id="testimonials"
                     className="min-h-screen w-full flex flex-col justify-center items-center px-6 py-20"
                 >
-                    <div className="max-w-5xl w-full">
-                        <header className="mb-10 text-left">
-                            <span className="font-serif text-3xl text-(--color-primary) mr-2">04.</span>
-                            <h2 className="text-3xl md:text-4xl font-serif inline-block text-(--color-text)">
-                                {t("testimonials.title")}
-                            </h2>
-                            <p className="text-md text-(--color-text-muted) mt-1">
-                                {t("testimonials.subtitle")}
-                            </p>
-                        </header>
-                        <TestimonialSlider testimonials={TESTIMONIALS_DATA} />
-                    </div>
+                    <Testimonials />
                 </section>
 
                 {/* Slide 5: Design Tokens & Engine */}
@@ -118,18 +65,7 @@ export default async function ShowcasePage({
                     id="demo"
                     className="min-h-screen w-full flex flex-col justify-center items-center px-6 py-20"
                 >
-                    <div className="max-w-5xl w-full">
-                        <header className="mb-10 text-left">
-                            <span className="font-serif text-3xl text-(--color-primary) mr-2">05.</span>
-                            <h2 className="text-3xl md:text-4xl font-serif inline-block text-(--color-text)">
-                                {t("tokens.title")}
-                            </h2>
-                            <p className="text-md text-(--color-text-muted) mt-1">
-                                {t("tokens.subtitle")}
-                            </p>
-                        </header>
-                        <TokenInspector />
-                    </div>
+                    <Tokens />
                 </section>
 
                 {/* Slide 6: Skills & Stack */}
@@ -137,18 +73,7 @@ export default async function ShowcasePage({
                     id="skills"
                     className="min-h-screen w-full flex flex-col justify-center items-center px-6 py-20"
                 >
-                    <div className="max-w-5xl w-full">
-                        <header className="mb-10 text-left">
-                            <span className="font-serif text-3xl text-(--color-primary) mr-2">06.</span>
-                            <h2 className="text-3xl md:text-4xl font-serif inline-block text-(--color-text)">
-                                {t("skills.title")}
-                            </h2>
-                            <p className="text-sm text-(--color-text-muted) mt-1">
-                                {t("skills.subtitle")}
-                            </p>
-                        </header>
-                        <Skills />
-                    </div>
+                    <Skills />
                 </section>
 
                 {/* Slide 7: Blog */}
@@ -156,18 +81,7 @@ export default async function ShowcasePage({
                     id="blog"
                     className="min-h-screen w-full flex flex-col justify-center items-center px-6 py-20"
                 >
-                    <div className="max-w-5xl w-full">
-                        <header className="mb-10 text-left">
-                            <span className="font-serif text-3xl text-(--color-primary) mr-2">07.</span>
-                            <h2 className="text-3xl md:text-4xl font-serif inline-block text-(--color-text)">
-                                {t("blog.title")}
-                            </h2>
-                            <p className="text-sm text-(--color-text-muted) mt-1">
-                                {t("blog.subtitle")}
-                            </p>
-                        </header>
-                        <Blog />
-                    </div>
+                    <Blog />
                 </section>
 
                 {/* Slide 8: Contact */}
@@ -175,18 +89,7 @@ export default async function ShowcasePage({
                     id="contact"
                     className="min-h-screen w-full flex flex-col justify-center items-center px-6 py-20"
                 >
-                    <div className="max-w-5xl w-full">
-                        <header className="mb-10 text-left">
-                            <span className="font-serif text-3xl text-(--color-primary) mr-2">08.</span>
-                            <h2 className="text-3xl md:text-4xl font-serif inline-block text-(--color-text)">
-                                {t("contact.title")}
-                            </h2>
-                            <p className="text-sm text-(--color-text-muted) mt-1">
-                                {t("contact.subtitle")}
-                            </p>
-                        </header>
-                        <ContactCard />
-                    </div>
+                    <Contact />
                 </section>
             </main>
             <Footer />

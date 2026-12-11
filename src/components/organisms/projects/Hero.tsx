@@ -26,7 +26,7 @@ function Arrow({ direction = "right" }: { direction?: "left" | "right" }) {
 }
 
 export default function CustomWebsitesHero({ showcaseItems = DEFAULT_SHOWCASE, autoPlayIntervalMs = 3400, responsiveScreenshots, primaryCtaHref }: CustomWebsitesStackedHeroProps) {
-  const t = useTranslations("CustomWebsites.hero");
+  const t = useTranslations("projectRequest.hero");
   const items = showcaseItems.length ? showcaseItems : DEFAULT_SHOWCASE;
   const count = items.length;
   const [activeIndex, setActiveIndex] = useState(0);

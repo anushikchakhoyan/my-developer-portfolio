@@ -1,24 +1,24 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { BuildPackage } from "@/config/data";
+import { Package } from "@/config/data";
 import { BsArrowDownRight, BsCheck2 } from "react-icons/bs";
 import clsx from "clsx";
 
-interface BuildPackageCardProps {
-    pkg: BuildPackage;
+interface PackageProps {
+    pkg: Package;
     isSelected: boolean;
-    onSelect: (pkg: BuildPackage) => void;
+    onSelect: (pkg: Package) => void;
     formTargetId?: string;
 }
 
-export function BuildPackageCard({
+export default function Packages ({
     pkg,
     isSelected,
     onSelect,
     formTargetId = "contact",
-}: BuildPackageCardProps) {
-    const t = useTranslations("packages");
+}: PackageProps) {
+    const t = useTranslations("projectRequest.packages");
     const slug = pkg.slug;
 
     const title = t(`${slug}.title`);

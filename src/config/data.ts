@@ -1,5 +1,3 @@
-import { ReactNode } from "react";
-
 export type Locale = "en" | "hy";
 
 export type WebsiteType = "Landing Page" | "Wedding Website" | "Personal Portfolio";
@@ -419,13 +417,13 @@ export interface LocalizedBuildPackage {
     features: string[];
 }
 
-export interface BuildPackage {
+export interface Package {
     slug: "landing" | "wedding" | "personal";
     value: WebsiteType;
     featured?: boolean;
 }
 
-export const BUILD_PACKAGES: BuildPackage[] = [
+export const PACKAGES: Package[] = [
     {
         slug: "landing",
         value: "Landing Page",

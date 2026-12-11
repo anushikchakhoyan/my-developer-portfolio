@@ -37,7 +37,7 @@ export default function Feedbacks({
   photos = DEFAULT_PHOTOS,
   reviews,
 }: FeedbackProps) {
-  const t = useTranslations("CustomWebsites.testimonials");
+  const t = useTranslations("projectRequest.feedbacks");
 
   const resolvedReviews: FeedbackReview[] =
     reviews ??
@@ -52,8 +52,8 @@ export default function Feedbacks({
 
   return (
     <section
-      id="testimonials"
-      aria-labelledby="custom-websites-testimonials-title"
+      id="feedbacks"
+      aria-labelledby="custom-websites-feedbacks-title"
       className="relative overflow-hidden border-t border-[var(--color-border)] py-16 md:py-24"
     >
       {/* Subtle Ambient Glow */}
@@ -122,7 +122,7 @@ export default function Feedbacks({
           </div>
 
           <h2
-            id="custom-websites-testimonials-title"
+            id="custom-websites-feedbackss-title"
             className="mt-4 text-2xl font-bold tracking-tight text-[var(--color-text)] sm:text-4xl"
           >
             {t.rich("title", {
@@ -135,7 +135,7 @@ export default function Feedbacks({
           </h2>
         </div>
 
-        {/* 3-Column Testimonial Cards */}
+        {/* 3-Column feedback Cards */}
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
           {resolvedReviews.slice(0, 3).map((item) => {
             const initials = item.author

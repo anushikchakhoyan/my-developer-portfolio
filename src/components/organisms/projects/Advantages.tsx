@@ -23,7 +23,7 @@ const ADVANTAGE_KEYS = [
 ] as const;
 
 export default function Advantages() {
-  const t = useTranslations("CustomWebsites.advantages");
+  const t = useTranslations("projectRequest.advantages");
 
   return (
     <section

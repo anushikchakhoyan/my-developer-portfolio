@@ -9,7 +9,7 @@ import { HiArrowUpRight } from "react-icons/hi2";
 import { siteConfig } from "@/config/site";
 
 const FOOTER_LINKS = [
-    { key: "customBuilds" as const, href: "/project-request#custom-builds" },
+    { key: "projectRequest" as const, href: "/project-request#custom-builds" },
     { key: "career" as const, href: "/#career" },
     { key: "testimonials" as const, href: "/#testimonials" },
     { key: "contact" as const, href: "/#contact" },

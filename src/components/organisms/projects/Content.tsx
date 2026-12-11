@@ -4,26 +4,25 @@ import { useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import { BUILD_PACKAGES, BuildPackage, WebsiteType } from "@/config/data";
-
-import ProjectInquirySection from "./Inquiry";
-import { BuildPackageCard } from "./Packages";
+import { PACKAGES, Package, WebsiteType } from "@/config/data";
+import Packages from "./Packages";
+import Contact from "./Contact";
 
 export function Content() {
     const searchParams = useSearchParams();
     const formWrapperRef = useRef<HTMLDivElement>(null);
 
-    const t = useTranslations("customBuilds");
+    const t = useTranslations("projectRequest.content");
 
     const typeParam = searchParams.get("type")?.toLowerCase();
     const emailParam = searchParams.get("email") ?? "";
 
     const initialType: WebsiteType =
-        BUILD_PACKAGES.find((item) => item.slug === typeParam)?.value ?? "Landing Page";
+        PACKAGES.find((item) => item.slug === typeParam)?.value ?? "Landing Page";
 
     const [selectedType, setSelectedType] = useState<WebsiteType>(initialType);
 
-    const handleSelectPackage = (pkg: BuildPackage) => {
+    const handleSelectPackage = (pkg: Package) => {
         setSelectedType(pkg.value);
         formWrapperRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     };
@@ -56,8 +55,8 @@ export function Content() {
                         </p>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        {BUILD_PACKAGES.map((pkg) => (
-                            <BuildPackageCard
+                        {PACKAGES.map((pkg) => (
+                            <Packages
                                 key={pkg.value}
                                 pkg={pkg}
                                 isSelected={selectedType === pkg.value}
@@ -68,7 +67,7 @@ export function Content() {
                 </div>
 
                 <div ref={formWrapperRef}>
-                    <ProjectInquirySection
+                    <Contact
                         selectedType={selectedType}
                         initialEmail={emailParam}
                         onSelectType={setSelectedType}

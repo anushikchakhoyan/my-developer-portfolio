@@ -16,7 +16,7 @@ import { Button } from "@/components/primitives/Button";
 import { Textarea } from "@/components/primitives/Textarea";
 import PhoneField from "@/components/primitives/PhoneField";
 
-import { BUILD_PACKAGES, WebsiteType } from "@/config/data";
+import { PACKAGES, Package, WebsiteType } from "@/config/data";
 import { siteConfig } from "@/config/site";
 
 interface InquiryFormValues {
@@ -27,7 +27,7 @@ interface InquiryFormValues {
     message: string;
 }
 
-interface ProjectInquiryProps {
+interface ContactProps {
     selectedType?: WebsiteType;
     initialEmail?: string;
     onSelectType?: (type: WebsiteType) => void;
@@ -35,13 +35,13 @@ interface ProjectInquiryProps {
 
 const NEXT_STEPS_KEYS = ["01", "02", "03"] as const;
 
-function ProjectInquiryContent({
+function Contact({
     selectedType,
     initialEmail,
     onSelectType,
-}: ProjectInquiryProps) {
-    const t = useTranslations("inquiry");
-    const tPackages = useTranslations("packages");
+}: ContactProps) {
+    const t = useTranslations("projectRequest.contact");
+    const tPackages = useTranslations("projectRequest.packages");
     const searchParams = useSearchParams();
 
     const typeParam = searchParams.get("type")?.toLowerCase();
@@ -49,7 +49,7 @@ function ProjectInquiryContent({
 
     const resolvedType: WebsiteType =
         selectedType ??
-        BUILD_PACKAGES.find((item) => item.slug === typeParam)?.value ??
+        PACKAGES.find((item: Package) => item.slug === typeParam)?.value ??
         "Landing Page";
 
     const resolvedEmail = initialEmail || emailParam || "";
@@ -207,8 +207,8 @@ function ProjectInquiryContent({
                             onSubmit={handleSubmit}
                         >
                             {({ isSubmitting, values, setFieldValue }) => {
-                                const activePkg = BUILD_PACKAGES.find(
-                                    (item) => item.value === values.service
+                                const activePkg = PACKAGES.find(
+                                    (item: Package) => item.value === values.service
                                 );
 
                                 return (
@@ -227,7 +227,7 @@ function ProjectInquiryContent({
                                             </div>
 
                                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                                {BUILD_PACKAGES.map((pkg) => {
+                                                {PACKAGES.map((pkg) => {
                                                     const isSelected = values.service === pkg.value;
                                                     const pkgTitle = tPackages(`${pkg.slug}.title`);
                                                     const pkgSubtitle = tPackages(`${pkg.slug}.subtitle`);
@@ -328,24 +328,5 @@ function ProjectInquiryContent({
     );
 }
 
-export function ProjectInquiry({
-    selectedType,
-    initialEmail,
-    onSelectType,
-}: ProjectInquiryProps) {
-    return (
-        <Suspense
-            fallback={
-                <div className="w-full max-w-5xl mx-auto h-96 rounded-xl border border-(--color-border) bg-(--color-surface) animate-pulse" />
-            }
-        >
-            <ProjectInquiryContent
-                selectedType={selectedType}
-                initialEmail={initialEmail}
-                onSelectType={onSelectType}
-            />
-        </Suspense>
-    );
-}
 
-export default ProjectInquiry;
+export default Contact;
