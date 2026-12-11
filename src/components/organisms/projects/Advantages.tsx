@@ -22,7 +22,7 @@ const ADVANTAGE_KEYS = [
   "fastTrust",
 ] as const;
 
-export default function CustomWebsitesAdvantages() {
+export default function Advantages() {
   const t = useTranslations("CustomWebsites.advantages");
 
   return (

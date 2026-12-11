@@ -18,8 +18,7 @@
       "titleLine1": "I'm a UI Architect &",
       "titleLine2": "Frontend Engineer",
       "subtitle": "My focus is turning fast-moving product requirements into clean, maintainable component architecture — with design-system consistency, accessibility, and testing built in from the start.",
-      "primaryCta": "Contact Me",
-      "secondaryCta": "Custom Website Builds"
+      "primaryCta": "Contact Me"
     },
     "about": {
       "title": "About Me",
@@ -290,21 +289,6 @@
     "swipeHint": "Swipe"
   },
   "CustomWebsites": {
-    "hero": {
-      "badge": "01. Custom Website Development",
-      "titleLine1": "Bespoke Websites Built",
-      "titleLine2": "<highlight>From Scratch For Your Brand</highlight>",
-      "subtitle": "Landing pages, wedding websites, and personal portfolios crafted with intentional layout, fast performance, and responsive design across every screen.",
-      "galleryAriaLabel": "Showcase of custom website projects",
-      "callouts": {
-        "left": "Zero generic templates",
-        "right": "Clear packages & timelines"
-      },
-      "cta": {
-        "primary": "Get Started",
-        "secondary": "View Portfolio"
-      }
-    },
     "testimonials": {
       "mosaicAriaLabel": "Client moments and creative workspaces",
       "badge": "Testimonials",
@@ -401,6 +385,80 @@
           "metricLabel": "Structured & always accessible"
         }
       }
+    },
+    "hero": {
+      "eyebrow": "CUSTOM WEBSITES, BUILT AROUND YOU",
+      "titleLine1": "Your brand.",
+      "titleLine2": "A website to match.",
+      "description": "Give people a clear picture of what you do, a reason to trust you, and an easy way to get in touch. Thoughtful design, shaped around your business.",
+      "primaryCta": "Discuss your website",
+      "secondaryCta": "Explore every screen",
+      "highlights": {
+        "brand": "Made for your brand",
+        "responsive": "Built for every screen",
+        "purpose": "Clear next steps"
+      },
+      "floating": {
+        "label": "THE STARTING POINT",
+        "title": "Your brand, your story.",
+        "deviceLabel": "Desktop · Tablet · Mobile"
+      },
+      "projectTag": "Selected website",
+      "carouselRole": "carousel",
+      "carouselLabel": "Selected website projects",
+      "nextProject": "{title} — show the next website",
+      "goToProject": "Show {title}",
+      "previous": "Previous website",
+      "next": "Next website",
+      "play": "Resume automatic slideshow",
+      "pause": "Pause automatic slideshow",
+      "featuredCaption": "{title} · {index} / {total}",
+      "emptyShowcase": "Website previews will appear here.",
+      "valueCards": {
+        "identity": {
+          "title": "A recognizable identity",
+          "description": "A visual direction that reflects your brand, rather than blending in."
+        },
+        "experience": {
+          "title": "A smoother experience",
+          "description": "Readable content and intuitive navigation, on screens big and small."
+        },
+        "nextStep": {
+          "title": "A clear next step",
+          "description": "Help visitors find what they need and know how to contact or book."
+        }
+      }
+    },
+    "devices": {
+      "eyebrow": "DESIGNED FOR THE WAY PEOPLE BROWSE",
+      "titleLine1": "One website.",
+      "titleLine2": "Every screen.",
+      "description": "Your customers browse on the go, at work, and at home. Your website should feel clear and easy to use wherever they find you.",
+      "defaultWebsiteName": "Website",
+      "emptyPreview": "Website preview",
+      "previewAlt": "{name} — {device} website preview",
+      "deviceCaption": "{name} — {device}",
+      "deviceList": "MacBook · iPad · iPhone",
+      "labels": {
+        "desktop": "Desktop",
+        "tablet": "Tablet",
+        "mobile": "Mobile"
+      },
+      "benefits": {
+        "readable": {
+          "title": "Content that stays readable",
+          "description": "Type, images, and spacing adapt to the screen."
+        },
+        "navigation": {
+          "title": "Navigation that feels natural",
+          "description": "Menus and buttons work with a mouse or a fingertip."
+        },
+        "action": {
+          "title": "An easy next step",
+          "description": "Contact, booking, or purchase options stay within reach."
+        }
+      },
+      "previewNote": "Illustrative device mockups. Add separate desktop, tablet, and mobile screenshots to display the actual responsive versions."
     }
   }
 }

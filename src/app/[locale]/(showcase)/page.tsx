@@ -6,13 +6,13 @@ import { TopNav } from "@/components/layout/TopNav";
 import { SidebarNav } from "@/components/layout/SidebarNav";
 import { Footer } from "@/components/layout/Footer";
 
-import { TestimonialSlider } from "@/components/organisms/TestimonialSlider";
-import { AboutFocusCards } from "@/components/organisms/AboutFocusCards";
-import { CareerAccordion } from "@/components/organisms/CareerAccordion";
-import { TokenInspector } from "@/components/organisms/TokenInspector";
-import { ContactCard } from "@/components/organisms/ContactCard";
-import { Skills } from "@/components/organisms/Skills";
-import { Blog } from "@/components/organisms/Blog";
+import { TestimonialSlider } from "@/components/organisms/showcase/TestimonialSlider";
+import { AboutFocusCards } from "@/components/organisms/showcase/AboutFocusCards";
+import { CareerAccordion } from "@/components/organisms/showcase/CareerAccordion";
+import { TokenInspector } from "@/components/organisms/showcase/TokenInspector";
+import { ContactCard } from "@/components/organisms/showcase/ContactCard";
+import { Skills } from "@/components/organisms/showcase/Skills";
+import { Blog } from "@/components/organisms/showcase/Blog";
 
 import { CAREER_DATA, TESTIMONIALS_DATA } from "@/config/data";
 
@@ -50,11 +50,6 @@ export default async function ShowcasePage({
                             <Link href="#contact">
                                 <Button variant="primary">
                                     {t("hero.primaryCta")}
-                                </Button>
-                            </Link>
-                            <Link href="/project-request">
-                                <Button>
-                                    {t("hero.secondaryCta")}
                                 </Button>
                             </Link>
                         </div>

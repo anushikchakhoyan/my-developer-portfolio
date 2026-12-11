@@ -8,12 +8,12 @@ export interface WebsiteShowcaseItem {
 }
 
 export const DEFAULT_SHOWCASE: WebsiteShowcaseItem[] = [
-  {
-    id: "site-1",
-    title: "Studio Landing Page",
-    category: "landing",
-    imageUrl: "/images/showcase/canvas.png",
-  },
+  // {
+  //   id: "site-1",
+  //   title: "Studio Landing Page",
+  //   category: "landing",
+  //   imageUrl: "/images/showcase/canvas.png",
+  // },
   {
     id: "site-2",
     title: "Personal Developer Site",
@@ -38,12 +38,12 @@ export const DEFAULT_SHOWCASE: WebsiteShowcaseItem[] = [
     category: "landing",
     imageUrl: "/images/showcase/ultrasound.png",
   },
-  {
-    id: "site-6",
-    title: "Interactive Brand Page",
-    category: "product",
-    imageUrl: "/images/showcase/canvas.png",
-  },
+  // {
+  //   id: "site-6",
+  //   title: "Interactive Brand Page",
+  //   category: "product",
+  //   imageUrl: "/images/showcase/canvas.png",
+  // },
   {
     id: "site-7",
     title: "Personal Dev Showcase",

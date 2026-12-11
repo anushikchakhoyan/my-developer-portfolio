@@ -1,10 +1,10 @@
-export interface TestimonialPhoto {
+export interface FeedbackPhoto {
   id: string;
   alt: string;
   imageUrl?: string;
 }
 
-export interface TestimonialReview {
+export interface FeedbackReview {
   id: string;
   quote: string;
   author: string;
@@ -13,9 +13,9 @@ export interface TestimonialReview {
   avatarUrl?: string;
 }
 
-export interface CustomWebsitesTestimonialsProps {
-  photos?: TestimonialPhoto[];
-  reviews?: TestimonialReview[];
+export interface FeedbackProps {
+  photos?: FeedbackPhoto[];
+  reviews?: FeedbackReview[];
 }
 
 /**
@@ -88,7 +88,7 @@ export const MOSAIC_COLUMNS: {
   },
 ];
 
-export const DEFAULT_PHOTOS: TestimonialPhoto[] = [
+export const DEFAULT_PHOTOS: FeedbackPhoto[] = [
   {
     id: "p1",
     alt: "Interactive canvas project preview",

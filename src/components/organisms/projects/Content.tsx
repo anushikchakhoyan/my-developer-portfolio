@@ -1,19 +1,15 @@
 "use client";
 
-import { Suspense, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { BUILD_PACKAGES, BuildPackage, WebsiteType } from "@/config/data";
 
-import ProjectInquirySection from "./ProjectInquiry";
-import { BuildPackageCard } from "./BuildPackageCard";
-import CustomWebsitesHero from "./CustomWebsitesHero";
-import CustomWebsitesFaq from "./CustomWebsiteFAQ";
-import CustomWebsitesTestimonials from "./CustomWebsitesTestimonials";
-import CustomWebsitesAdvantages from "./CustomWebsitesAdvantages";
+import ProjectInquirySection from "./Inquiry";
+import { BuildPackageCard } from "./Packages";
 
-function CustomBuildsContent() {
+export function Content() {
     const searchParams = useSearchParams();
     const formWrapperRef = useRef<HTMLDivElement>(null);
 
@@ -82,21 +78,3 @@ function CustomBuildsContent() {
         </section>
     );
 }
-
-export function ProjectRequests() {
-    return (
-        <Suspense
-            fallback={
-                <div className="w-full max-w-5xl mx-auto h-96 rounded-lg border border-(--color-border) bg-(--color-surface) animate-pulse" />
-            }
-        >
-            <CustomWebsitesHero/>
-            <CustomWebsitesAdvantages />
-            <CustomWebsitesTestimonials />
-            <CustomBuildsContent />
-            <CustomWebsitesFaq />
-        </Suspense>
-    );
-}
-
-export default ProjectRequests;

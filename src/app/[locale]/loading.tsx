@@ -1,5 +1,5 @@
-import SleepingCatLoader from "@/components/layout/SleepingCatLoader";
+import Loader from "@/components/layout/Loader";
 
 export default function Loading() {
-  return <SleepingCatLoader variant="fullscreen" />;
+  return <Loader />;
 }

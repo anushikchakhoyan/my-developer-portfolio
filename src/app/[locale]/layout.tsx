@@ -6,9 +6,9 @@ import { notFound } from "next/navigation";
 
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
-import SleepingCatLoader from "@/components/layout/SleepingCatLoader";
 
 import "../globals.css";
+import LoadingScreen from "@/components/layout/Loader";
 
 export const metadata: Metadata = {
     title: siteConfig.title,
@@ -72,7 +72,7 @@ export default async function LocaleLayout({
         <html lang={locale} suppressHydrationWarning data-theme="dark" data-scroll-behavior="smooth" data-scribe-recorder-ready="true">
             <body suppressHydrationWarning className="antialiased selection:bg-(--color-primary) selection:text-black">
                 <NextIntlClientProvider messages={messages}>
-                     <Suspense fallback={<SleepingCatLoader variant="fullscreen" />}>
+                     <Suspense fallback={<LoadingScreen />}>
                         {children}
                      </Suspense>
                 </NextIntlClientProvider>

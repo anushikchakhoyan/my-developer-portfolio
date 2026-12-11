@@ -24,7 +24,7 @@ export const TokenInspector: React.FC = () => {
                     {t("description")}
                 </p>
             </div>
-            <div className="flex items-center gap-4 mb-6 p-4 rounded-md border border-(--color-border) bg-(--color-bg)">
+            <div className="flex items-center flex-col md:flex-row gap-4 mb-6 p-4 rounded-md border border-(--color-border) bg-(--color-bg)">
                 <label
                     htmlFor="brand-hue"
                     className="font-mono text-sm text-(--color-primary) font-semibold whitespace-nowrap"

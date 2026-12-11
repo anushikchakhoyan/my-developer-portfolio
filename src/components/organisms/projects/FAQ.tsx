@@ -16,13 +16,13 @@ const FAQ_KEYS = [
 
 type FaqKey = (typeof FAQ_KEYS)[number];
 
-interface CustomWebsitesFaqProps {
+interface FaqProps {
   defaultOpenIndex?: number | null;
 }
 
-export default function CustomWebsitesFaq({
+export default function Faq({
   defaultOpenIndex = 0,
-}: CustomWebsitesFaqProps) {
+}: FaqProps) {
   const t = useTranslations("CustomWebsites.faq");
   const [openIndex, setOpenIndex] = useState<number | null>(defaultOpenIndex);
 
@@ -114,7 +114,7 @@ export default function CustomWebsitesFaq({
                       className={clsx(
                         "flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-full)] border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-muted)] transition-transform duration-200",
                         isOpen &&
-                          "rotate-180 border-[var(--color-border-accent)] text-[var(--color-primary)]"
+                        "rotate-180 border-[var(--color-border-accent)] text-[var(--color-primary)]"
                       )}
                     >
                       <FiChevronDown
