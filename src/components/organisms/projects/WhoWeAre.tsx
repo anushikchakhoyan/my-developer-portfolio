@@ -21,7 +21,7 @@ interface WhoWeAreProps {
 }
 
 export default function WhoWeAre({
-  orderHref = "/project-request",
+  orderHref = "/project-request#packages",
 }: WhoWeAreProps) {
   const t = useTranslations("projectRequest.whoWeAre");
   const { ref, isVisible } = useScrollReveal<HTMLElement>({ threshold: 0.12 });
