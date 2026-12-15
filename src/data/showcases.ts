@@ -40,7 +40,7 @@ export const DEFAULT_SHOWCASE: WebsiteShowcaseItem[] = [
     title: "24/7 Care Diagnostics",
     category: "business",
     imageUrl: "/images/showcases/desktop/care-diagnostics.png",
-    mobileImageUrl: "/images/showcases/mobile/care-diagnostics.png",
+    mobileImageUrl: "/images/showcases/mobile/care-diagnostics.PNG",
     themeVariant: "light",
   },
   {
