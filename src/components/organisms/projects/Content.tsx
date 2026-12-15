@@ -30,7 +30,6 @@ export default function Content() {
 
     return (
         <section
-            id="custom-builds"
             className="min-h-screen w-full flex flex-col justify-center items-center px-6 py-20"
         >
             <div className="max-w-5xl w-full">

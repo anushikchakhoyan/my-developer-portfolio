@@ -6,6 +6,7 @@ import Feedbacks from "@/components/organisms/projects/Feedbacks";
 import Faq from "@/components/organisms/projects/FAQ";
 import Content from "@/components/organisms/projects/Content";
 import ResponsiveDeviceShowcase from "@/components/organisms/projects/ResponsiveDeviceShowcase";
+import HowToOrder from "@/components/organisms/projects/HowToOrder";
 
 export default function ProjectRequest() {
     return (
@@ -15,6 +16,7 @@ export default function ProjectRequest() {
                 <Hero />
                 <ResponsiveDeviceShowcase />
                 <Advantages />
+                <HowToOrder />
                 <Feedbacks />
                 <Content />
                 <Faq />

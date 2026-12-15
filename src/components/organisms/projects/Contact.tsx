@@ -130,7 +130,7 @@ function Contact({
     };
 
     return (
-        <section className="w-full max-w-5xl mx-auto">
+        <section id="contact" className="w-full max-w-5xl mx-auto">
             <div className="relative overflow-hidden rounded-xl border border-(--color-border) bg-(--color-surface)">
                 {/* Subtle top accent line */}
                 <div className="h-0.5 w-full bg-gradient-to-r from-(--color-primary) via-(--color-accent) to-transparent opacity-70" />

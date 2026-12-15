@@ -6,7 +6,7 @@ import { FiMonitor, FiSmartphone, FiPlay, FiPause } from "react-icons/fi";
 import clsx from "clsx";
 
 import { DEFAULT_SHOWCASE, WebsiteShowcaseItem } from "@/data/showcases";
-import { useScrollReveal } from "@/hook/useScrollReveal";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 interface DevicesSectionProps {
   items?: WebsiteShowcaseItem[];

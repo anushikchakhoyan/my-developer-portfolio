@@ -428,6 +428,46 @@
       "subtitle": "Landing pages, wedding sites, and personal portfolios—built from scratch.",
       "packagesTitle": "Packages & Starting Tiers",
       "packagesSubtitle": "Select a package to pre-fill your project type and jump straight to the inquiry form."
+    },
+    "howToOrder": {
+      "pill": "Simple Step-by-Step Process",
+      "title": "How to order <highlight>your website</highlight>",
+      "subtitle": "Clear stages from choosing a package and meeting online to launch and ongoing support.",
+      "steps": {
+        "choosePackage": {
+          "badge": "Step 1 · Package",
+          "heading": "Select a package—or start with Personal",
+          "description": "Pick the package that fits your goal. Not sure which one you need yet? Just select Personal—we will review everything together and tailor the right scope."
+        },
+        "onlineMeeting": {
+          "badge": "Step 2 · Online Call",
+          "heading": "Online meeting to align on every detail",
+          "description": "We hop on an online call to discuss your goals, target audience, pages, features, timeline, and answer all your questions openly."
+        },
+        "collectData": {
+          "badge": "Step 3 · Materials",
+          "heading": "Collect all necessary content & assets",
+          "description": "We gather everything needed to build smoothly—texts, brand assets, photos, references, and key product details—so nothing gets missed."
+        },
+        "prepaymentStart": {
+          "badge": "Step 4 · Kickoff",
+          "heading": "Prepayment & active development",
+          "description": "I work with a prepayment to lock in your spot and schedule. Once confirmed, we kick off design and development step by step."
+        },
+        "postLaunchCare": {
+          "badge": "After Handover",
+          "heading": "Support after final delivery",
+          "description": "Even after the final website is handed over to you, your project stays supported:",
+          "bullet1": "For the next 6 months, I am always available for you.",
+          "bullet2": "1 non-extensive change is included free of charge."
+        }
+      },
+      "ctaCard": {
+        "badge": "Unsure Which Package?",
+        "heading": "Start with Personal & let's talk",
+        "description": "No need to guess upfront. Choose Personal to get started, and we will shape the exact plan together on our call.",
+        "button": "Order a website"
+      }
     }
   }
 }

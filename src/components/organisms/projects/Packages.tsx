@@ -12,7 +12,7 @@ interface PackageProps {
     formTargetId?: string;
 }
 
-export default function Packages ({
+export default function Packages({
     pkg,
     isSelected,
     onSelect,
@@ -44,6 +44,7 @@ export default function Packages ({
 
     return (
         <article
+            id="packages"
             onClick={handleSelect}
             role="button"
             tabIndex={0}
