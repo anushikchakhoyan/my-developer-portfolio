@@ -7,6 +7,7 @@ import Faq from "@/components/organisms/projects/FAQ";
 import Content from "@/components/organisms/projects/Content";
 import ResponsiveDeviceShowcase from "@/components/organisms/projects/ResponsiveDeviceShowcase";
 import HowToOrder from "@/components/organisms/projects/HowToOrder";
+import WhoWeAre from "@/components/organisms/projects/WhoWeAre";
 
 export default function ProjectRequest() {
     return (
@@ -14,6 +15,7 @@ export default function ProjectRequest() {
             <TopNav />
             <main id="main-content" className="pt-8">
                 <Hero />
+                <WhoWeAre />
                 <ResponsiveDeviceShowcase />
                 <Advantages />
                 <HowToOrder />

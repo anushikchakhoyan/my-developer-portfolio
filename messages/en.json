@@ -468,6 +468,39 @@
         "description": "No need to guess upfront. Choose Personal to get started, and we will shape the exact plan together on our call.",
         "button": "Order a website"
       }
+    },
+    "whoWeAre": {
+      "eyebrow": "Who We Are & What We Do",
+      "title": "From Instagram pages to <highlight>ownable websites</highlight>",
+      "description": "We build websites for big and small businesses—especially helping Instagram brands and shops move from Instagram into the web world with clear structure, speed, and trust.",
+      "points": {
+        "allSizes": "For growing & established businesses",
+        "instaBrands": "Built for Instagram brands & shops",
+        "ownSpace": "Your own home beyond social feeds"
+      },
+      "viewModesAria": "Switch live preview mode",
+      "modes": {
+        "split": "Both Views",
+        "instagram": "Mobile Instagram",
+        "website": "Mobile Website"
+      },
+      "showEditor": "Live Edit",
+      "hideEditor": "Hide Editor",
+      "editor": {
+        "title": "Live Preview Controls",
+        "reset": "Reset",
+        "handleLabel": "Instagram Handle",
+        "brandNameLabel": "Brand Name",
+        "bioLabel": "Bio / Short Summary",
+        "webHeadlineLabel": "Website Headline",
+        "webCtaLabel": "Website Button"
+      },
+      "websitePreview": {
+        "catalogTitle": "Organized Services & Offers",
+        "catalogDesc": "Clear sections, pricing/details, and direct inquiry flow.",
+        "trustTitle": "Brand Credibility & Search Ready",
+        "trustDesc": "Stand out beyond bio links and algorithms."
+      }
     }
   }
 }
