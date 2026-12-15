@@ -12,7 +12,7 @@ interface PackageProps {
     formTargetId?: string;
 }
 
-export default function Packages({
+export default function PackageItem({
     pkg,
     isSelected,
     onSelect,
@@ -43,7 +43,7 @@ export default function Packages({
     };
 
     return (
-        <article
+        <section
             id="packages"
             onClick={handleSelect}
             role="button"
@@ -112,7 +112,6 @@ export default function Packages({
                     </ul>
                 </div>
             </div>
-
             {/* Footer CTA */}
             <div className="flex items-center justify-between pt-3 border-t border-(--color-border)/60 text-xs font-mono uppercase tracking-wider text-(--color-primary)">
                 <span>{isSelected ? selectedLabel : ctaLabel}</span>
@@ -126,6 +125,6 @@ export default function Packages({
                     )}
                 />
             </div>
-        </article>
+        </section>
     );
 }

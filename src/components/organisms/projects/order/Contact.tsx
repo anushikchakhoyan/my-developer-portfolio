@@ -11,13 +11,14 @@ import { HiOutlineSparkles, HiOutlineMail } from "react-icons/hi";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { BsSendFill } from "react-icons/bs";
 
-import InputField from "../../primitives/InputField";
+
 import { Button } from "@/components/primitives/Button";
 import { Textarea } from "@/components/primitives/Textarea";
 import PhoneField from "@/components/primitives/PhoneField";
 
 import { PACKAGES, Package, WebsiteType } from "@/config/data";
 import { siteConfig } from "@/config/site";
+import InputField from "@/components/primitives/InputField";
 
 interface InquiryFormValues {
     service: WebsiteType;

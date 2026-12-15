@@ -168,7 +168,8 @@ export default function CustomWebsitesHero({
 
   return (
     <section
-      aria-labelledby="custom-websites-hero-title"
+      id="overview"
+      aria-labelledby="overview-title"
       className="relative isolate overflow-hidden bg-[var(--color-bg)] px-4 pt-12 pb-14 text-[var(--color-text)] sm:px-6 sm:pt-20 sm:pb-20 lg:pt-24"
     >
       {/* Background Dot Grid & Ambient Glow */}

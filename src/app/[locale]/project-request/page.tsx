@@ -4,15 +4,17 @@ import Hero from "@/components/organisms/projects/Hero";
 import Advantages from "@/components/organisms/projects/Advantages";
 import Feedbacks from "@/components/organisms/projects/Feedbacks";
 import Faq from "@/components/organisms/projects/FAQ";
-import Content from "@/components/organisms/projects/Content";
 import ResponsiveDeviceShowcase from "@/components/organisms/projects/ResponsiveDeviceShowcase";
 import HowToOrder from "@/components/organisms/projects/HowToOrder";
 import WhoWeAre from "@/components/organisms/projects/WhoWeAre";
+import SubNav from "@/components/organisms/projects/SubMenu";
+import Order from "@/components/organisms/projects/order";
 
 export default function ProjectRequest() {
     return (
         <div id="top" className="relative w-full overflow-x-hidden">
             <TopNav />
+            <SubNav />
             <main id="main-content" className="pt-8">
                 <Hero />
                 <WhoWeAre />
@@ -20,7 +22,7 @@ export default function ProjectRequest() {
                 <Advantages />
                 <HowToOrder />
                 <Feedbacks />
-                <Content />
+                <Order />
                 <Faq />
             </main>
             <Footer />

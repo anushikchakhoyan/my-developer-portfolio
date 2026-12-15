@@ -311,7 +311,7 @@
       }
     },
     "devices": {
-     "eyebrow": "Responsive by Design",
+      "eyebrow": "Responsive by Design",
       "title": "Built to shine on <highlight>every screen</highlight>",
       "subtitle": "Every layout is crafted mobile-first and tested across phones, tablets, and desktops so typography, spacing, and interactions stay effortless.",
       "projectTabsAria": "Select showcase project",
@@ -423,7 +423,6 @@
       }
     },
     "content": {
-      "number": "01.",
       "title": "Custom Website Request",
       "subtitle": "Landing pages, wedding sites, and personal portfolios—built from scratch.",
       "packagesTitle": "Packages & Starting Tiers",
@@ -501,6 +500,15 @@
         "trustTitle": "Brand Credibility & Search Ready",
         "trustDesc": "Stand out beyond bio links and algorithms."
       }
+    },
+    "subMenu": {
+      "ariaLabel": "Website request page sections",
+      "overview": "Overview",
+      "whoWeAre": "Who We Are",
+      "devices": "Examples",
+      "packages": "Packages",
+      "howToOrder": "How to Order",
+      "contact": "Order Now"
     }
   }
 }

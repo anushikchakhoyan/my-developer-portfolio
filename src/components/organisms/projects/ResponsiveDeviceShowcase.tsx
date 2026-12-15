@@ -31,7 +31,7 @@ export default function ResponsiveDeviceShowcase({
   return (
     <section
       ref={ref}
-      id="responsive-showcase"
+      id="devices"
       aria-labelledby="devices-section-title"
       className="relative overflow-x-clip border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16 text-[var(--color-text)] sm:py-24"
     >

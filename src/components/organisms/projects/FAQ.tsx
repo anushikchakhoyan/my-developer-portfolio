@@ -66,9 +66,6 @@ export default function Faq({
         {/* Section Header */}
         <div className="mb-10">
           <div className="flex items-baseline gap-2.5">
-            <span className="text-xl font-semibold text-[var(--color-primary)] sm:text-2xl">
-              {t("index")}
-            </span>
             <h2
               id="custom-websites-faq-title"
               className="text-2xl font-bold tracking-tight text-[var(--color-text)] sm:text-3xl"
