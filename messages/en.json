@@ -311,35 +311,14 @@
       }
     },
     "devices": {
-      "eyebrow": "DESIGNED FOR THE WAY PEOPLE BROWSE",
-      "titleLine1": "One website.",
-      "titleLine2": "Every screen.",
-      "description": "Your customers browse on the go, at work, and at home. Your website should feel clear and easy to use wherever they find you.",
-      "defaultWebsiteName": "Website",
-      "emptyPreview": "Website preview",
-      "previewAlt": "{name} — {device} website preview",
-      "deviceCaption": "{name} — {device}",
-      "deviceList": "MacBook · iPad · iPhone",
-      "labels": {
-        "desktop": "Desktop",
-        "tablet": "Tablet",
-        "mobile": "Mobile"
-      },
-      "benefits": {
-        "readable": {
-          "title": "Content that stays readable",
-          "description": "Type, images, and spacing adapt to the screen."
-        },
-        "navigation": {
-          "title": "Navigation that feels natural",
-          "description": "Menus and buttons work with a mouse or a fingertip."
-        },
-        "action": {
-          "title": "An easy next step",
-          "description": "Contact, booking, or purchase options stay within reach."
-        }
-      },
-      "previewNote": "Illustrative device mockups. Add separate desktop, tablet, and mobile screenshots to display the actual responsive versions."
+     "eyebrow": "Responsive by Design",
+      "title": "Built to shine on <highlight>every screen</highlight>",
+      "subtitle": "Every layout is crafted mobile-first and tested across phones, tablets, and desktops so typography, spacing, and interactions stay effortless.",
+      "projectTabsAria": "Select showcase project",
+      "mobileLabel": "Mobile",
+      "desktopLabel": "Desktop",
+      "pauseScroll": "Pause preview scroll",
+      "autoScroll": "Auto-scroll preview"
     },
     "packages": {
       "landing": {

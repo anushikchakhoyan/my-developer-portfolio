@@ -1,53 +1,54 @@
-export type ShowcaseCategory = "landing" | "personal" | "editorial" | "product";
-
 export interface WebsiteShowcaseItem {
   id: string;
   title: string;
-  category: ShowcaseCategory;
+  category?: "personal" | "editorial" | "business";
+  /** Desktop screenshot path in /public/showcases/... */
   imageUrl?: string;
+  /** Full-page mobile screenshot path in /public/showcases/mobile/... */
+  mobileImageUrl?: string;
+  /** Optional theme tag for dark/light variants */
+  themeVariant?: "dark" | "light";
 }
 
 export const DEFAULT_SHOWCASE: WebsiteShowcaseItem[] = [
   // {
-  //   id: "site-1",
-  //   title: "Studio Landing Page",
-  //   category: "landing",
-  //   imageUrl: "/images/showcase/canvas.png",
+  //   id: "custom-websites-dark",
+  //   title: "Custom Web Builds",
+  //   category: "business",
+  //   imageUrl: "/showcases/desktop/custom-websites-dark.jpg",
+  //   mobileImageUrl: "/showcases/mobile/custom-websites-dark.PNG",
+  //   themeVariant: "dark",
   // },
   {
-    id: "site-2",
-    title: "Personal Developer Site",
+    id: "anush-portfolio-dark",
+    title: "Anush UI — Dark Edition",
     category: "personal",
-    imageUrl: "/images/showcase/developer-light.png",
+    imageUrl: "/images/showcases/desktop/anush-portfolio-dark.png",
+    mobileImageUrl: "/images/showcases/mobile/anush-portfolio-dark.PNG",
+    themeVariant: "dark",
   },
   {
-    id: "site-3",
-    title: "Editorial Showcase",
+    id: "anush-portfolio-light",
+    title: "Anush UI — Light Edition",
+    category: "personal",
+    imageUrl: "/images/showcases/desktop/anush-portfolio-light.png",
+    mobileImageUrl: "/images/showcases/mobile/anush-portfolio-light.PNG",
+    themeVariant: "light",
+  },
+  {
+    id: "care-diagnostics",
+    title: "24/7 Care Diagnostics",
+    category: "business",
+    imageUrl: "/images/showcases/desktop/care-diagnostics.png",
+    mobileImageUrl: "/images/showcases/mobile/care-diagnostics.png",
+    themeVariant: "light",
+  },
+  {
+    id: "the-magazine-news",
+    title: "The Magazine International News",
     category: "editorial",
-    imageUrl: "/images/showcase/magazine.png",
-  },
-  {
-    id: "site-4",
-    title: "Personal Folio (Dark)",
-    category: "personal",
-    imageUrl: "/images/showcase/developer-dark.png",
-  },
-  {
-    id: "site-5",
-    title: "Clinic Service Landing",
-    category: "landing",
-    imageUrl: "/images/showcase/ultrasound.png",
-  },
-  // {
-  //   id: "site-6",
-  //   title: "Interactive Brand Page",
-  //   category: "product",
-  //   imageUrl: "/images/showcase/canvas.png",
-  // },
-  {
-    id: "site-7",
-    title: "Personal Dev Showcase",
-    category: "personal",
-    imageUrl: "/images/showcase/developer-dark.png",
+    imageUrl: "/images/showcases/desktop/magazine.png",
+    mobileImageUrl: "/images/showcases/mobile/magazine.png",
+    themeVariant: "light",
   },
 ];

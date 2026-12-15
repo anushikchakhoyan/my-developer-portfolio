@@ -15,7 +15,7 @@ const FOOTER_LINKS = [
     { key: "contact" as const, href: "/#contact" },
 ];
 
-export const Footer: React.FC = () => {
+export default function Footer() {
     const t = useTranslations("footer");
     const currentYear = new Date().getFullYear();
 
@@ -77,5 +77,3 @@ export const Footer: React.FC = () => {
         </footer>
     );
 };
-
-export default Footer;

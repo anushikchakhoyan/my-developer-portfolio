@@ -5,10 +5,11 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { PACKAGES, Package, WebsiteType } from "@/config/data";
+
 import Packages from "./Packages";
 import Contact from "./Contact";
 
-export function Content() {
+export default function Content() {
     const searchParams = useSearchParams();
     const formWrapperRef = useRef<HTMLDivElement>(null);
 

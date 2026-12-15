@@ -1,99 +1,291 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { useTranslations } from "next-intl";
+import { FiMonitor, FiSmartphone, FiPlay, FiPause } from "react-icons/fi";
+import clsx from "clsx";
 
-export interface ResponsiveScreenshots {
-  desktop: string;
-  tablet: string;
-  mobile: string;
-  websiteName: string;
+import { DEFAULT_SHOWCASE, WebsiteShowcaseItem } from "@/data/showcases";
+import { useScrollReveal } from "@/hook/useScrollReveal";
+
+interface DevicesSectionProps {
+  items?: WebsiteShowcaseItem[];
 }
 
-interface ResponsiveDeviceShowcaseProps {
-  screenshots?: ResponsiveScreenshots;
-  fallbackImageUrl?: string;
-  websiteName?: string;
-}
-
-function ScreenPreview({ src, alt, emptyLabel }: { src?: string; alt: string; emptyLabel: string }) {
-  const [failed, setFailed] = useState(false);
-  if (src && !failed) {
-    return <img src={src} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} className="block h-full w-full object-cover object-top" />;
-  }
-  return (
-    <div className="flex h-full flex-col items-center justify-center gap-2 bg-[var(--color-surface)] p-2 text-center text-[clamp(6px,1vw,12px)] text-[var(--color-text-muted)]">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5 text-[var(--color-primary)] sm:h-8 sm:w-8"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 13h8M8 16h5" /></svg>
-      <span>{emptyLabel}</span>
-    </div>
-  );
-}
-
-export default function ResponsiveDeviceShowcase({ screenshots, fallbackImageUrl, websiteName }: ResponsiveDeviceShowcaseProps) {
+export default function ResponsiveDeviceShowcase({
+  items = DEFAULT_SHOWCASE,
+}: DevicesSectionProps) {
   const t = useTranslations("projectRequest.devices");
-  const name = screenshots?.websiteName ?? websiteName ?? t("defaultWebsiteName");
-  const preview = (device: "desktop" | "tablet" | "mobile") => {
-    const src = screenshots?.[device] ?? fallbackImageUrl;
-    return <ScreenPreview key={`${device}-${src ?? "empty"}`} src={src} alt={t("previewAlt", { name, device: t(`labels.${device}`) })} emptyLabel={t("emptyPreview")} />;
-  };
+  const { ref, isVisible } = useScrollReveal<HTMLElement>({ threshold: 0.12 });
+
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [activeDeviceTab, setActiveDeviceTab] = useState<"mobile" | "desktop">(
+    "mobile"
+  );
+  const [isAutoPanning, setIsAutoPanning] = useState(true);
+
+  const activeItem = items[selectedIndex] ?? items[0];
+  const mobileSrc = activeItem.mobileImageUrl ?? activeItem.imageUrl;
+  const desktopSrc = activeItem.imageUrl ?? activeItem.mobileImageUrl;
 
   return (
-    <section id="responsive-showcase" aria-labelledby="responsive-showcase-title" className="relative isolate scroll-mt-24 overflow-hidden bg-[var(--color-bg)] px-4 py-16 text-[var(--color-text)] sm:px-6 sm:py-24">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[var(--color-surface)] to-transparent opacity-60" />
-      <div className="relative mx-auto max-w-6xl">
-        <header className="mx-auto max-w-2xl text-center">
-          <p className="text-[10px] font-semibold tracking-[0.2em] text-[var(--color-primary)] uppercase sm:text-xs">{t("eyebrow")}</p>
-          <h2 id="responsive-showcase-title" className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-5xl sm:leading-[1.12]">
-            <span className="text-[var(--color-text)] [[data-theme=light]_&]:text-black">{t("titleLine1")}</span>{" "}
-            <span className="bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)] bg-clip-text text-transparent forced-colors:bg-none forced-colors:text-[CanvasText]">{t("titleLine2")}</span>
+    <section
+      ref={ref}
+      id="responsive-showcase"
+      aria-labelledby="devices-section-title"
+      className="relative overflow-x-clip border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16 text-[var(--color-text)] sm:py-24"
+    >
+      {/* Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-3xl sm:h-[26rem] sm:w-[46rem]"
+        style={{
+          background:
+            "radial-gradient(circle, var(--color-primary-glow) 0%, var(--color-accent-glow) 60%, transparent 100%)",
+        }}
+      />
+
+      <div
+        className={clsx(
+          "relative mx-auto max-w-6xl px-4 transition-all duration-700 ease-out sm:px-6 lg:px-8",
+          isVisible
+            ? "translate-y-0 opacity-100"
+            : "translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"
+        )}
+      >
+        {/* Header */}
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center rounded-[var(--radius-full)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-1 text-xs font-medium text-[var(--color-primary)]">
+            {t("eyebrow")}
+          </span>
+
+          <h2
+            id="devices-section-title"
+            className="mt-4 text-2xl font-bold tracking-tight sm:text-4xl"
+          >
+            {t.rich("title", {
+              highlight: (chunks) => (
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(90deg, var(--color-primary), var(--color-accent))",
+                  }}
+                >
+                  {chunks}
+                </span>
+              ),
+            })}
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-pretty text-[var(--color-text-muted)] sm:text-base">{t("description")}</p>
-        </header>
 
-        <div className="relative mx-auto mt-8 aspect-[16/10] w-full max-w-5xl sm:mt-14 sm:aspect-[16/9]">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-[12%] top-[18%] bottom-[10%] rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)] opacity-10 blur-3xl" />
-          <div aria-hidden="true" className="absolute inset-x-[8%] bottom-[3%] h-[6%] rounded-[50%] bg-black/15 blur-xl" />
-
-          <figure className="absolute top-[5%] left-1/2 z-10 m-0 w-[88%] -translate-x-1/2 sm:w-[78%]">
-            <div className="relative mx-auto w-[92%] rounded-t-[clamp(5px,1vw,14px)] rounded-b-sm bg-zinc-900 p-[1.4%] pt-[2.8%] shadow-xl ring-1 ring-zinc-500">
-              <span aria-hidden="true" className="absolute top-[1.2%] left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-zinc-600 sm:h-1 sm:w-1" />
-              <div className="aspect-[16/10] overflow-hidden rounded-[clamp(2px,.3vw,5px)] bg-[var(--color-surface)]">{preview("desktop")}</div>
-            </div>
-            <div aria-hidden="true" className="relative h-[clamp(4px,.85vw,10px)] rounded-b-[50%] bg-gradient-to-b from-zinc-300 to-zinc-500 shadow-lg">
-              <span className="absolute top-0 left-[42%] h-[40%] w-[16%] rounded-b-md bg-zinc-400" />
-            </div>
-            <figcaption className="sr-only">{t("deviceCaption", { name: "MacBook", device: t("labels.desktop") })}</figcaption>
-          </figure>
-
-          <figure className="absolute bottom-[5%] left-[1%] z-20 m-0 w-[27%] -rotate-3 sm:bottom-[4%] sm:left-[3%] sm:w-[24%]">
-            <div className="relative rounded-[clamp(7px,1.6vw,20px)] bg-zinc-900 p-[4%] pt-[6%] shadow-2xl ring-1 ring-zinc-500">
-              <span aria-hidden="true" className="absolute top-[2%] left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-zinc-600 sm:h-1 sm:w-1" />
-              <div className="aspect-[3/4] overflow-hidden rounded-[clamp(4px,1vw,12px)] bg-[var(--color-surface)]">{preview("tablet")}</div>
-            </div>
-            <figcaption className="sr-only">{t("deviceCaption", { name: "iPad", device: t("labels.tablet") })}</figcaption>
-          </figure>
-
-          <figure className="absolute right-[1%] bottom-[4%] z-30 m-0 w-[17%] rotate-[5deg] sm:right-[4%] sm:bottom-[3%] sm:w-[14%]">
-            <div className="relative rounded-[clamp(9px,2.5vw,28px)] bg-zinc-900 p-[5%] shadow-2xl ring-1 ring-zinc-500">
-              <div className="aspect-[9/19.5] overflow-hidden rounded-[clamp(7px,2vw,23px)] bg-[var(--color-surface)]">{preview("mobile")}</div>
-              <span aria-hidden="true" className="absolute top-[4%] left-[32%] h-[3%] w-[36%] rounded-full bg-zinc-950" />
-              <span aria-hidden="true" className="absolute bottom-[3%] left-[32%] h-[2px] w-[36%] rounded-full bg-white shadow-sm" />
-            </div>
-            <figcaption className="sr-only">{t("deviceCaption", { name: "iPhone", device: t("labels.mobile") })}</figcaption>
-          </figure>
+          <p className="mt-3 text-xs leading-relaxed text-[var(--color-text-muted)] sm:text-sm md:text-base">
+            {t("subtitle")}
+          </p>
         </div>
 
-        <p className="mt-3 text-center text-xs text-[var(--color-text-muted)] sm:mt-5">{t("deviceList")}</p>
-        <ul className="mx-auto mt-8 grid max-w-3xl gap-5 sm:mt-10 sm:grid-cols-3 sm:gap-8">
-          {(["readable", "navigation", "action"] as const).map((key, index) => (
-            <li key={key} className="flex items-start gap-3 sm:block sm:text-center">
-              <span aria-hidden="true" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--color-surface)] text-xs font-semibold text-[var(--color-primary)] sm:mb-3">0{index + 1}</span>
-              <div><h3 className="text-sm font-semibold">{t(`benefits.${key}.title`)}</h3><p className="mt-1 text-xs leading-6 text-[var(--color-text-muted)]">{t(`benefits.${key}.description`)}</p></div>
-            </li>
-          ))}
-        </ul>
-        {!screenshots && <p className="mx-auto mt-8 max-w-xl text-center text-[11px] leading-5 text-[var(--color-text-dim)]">{t("previewNote")}</p>}
+        {/* Project Selector Pills */}
+        <div
+          role="tablist"
+          aria-label={t("projectTabsAria")}
+          className="mt-8 flex flex-wrap items-center justify-center gap-2"
+        >
+          {items.map((item, idx) => {
+            const isSelected = idx === selectedIndex;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setSelectedIndex(idx)}
+                className={clsx(
+                  "cursor-pointer rounded-[var(--radius-full)] border px-3.5 py-1.5 text-xs font-medium transition-all duration-200",
+                  isSelected
+                    ? "border-transparent text-white shadow-xs"
+                    : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:border-[var(--color-border-accent)] hover:text-[var(--color-text)]"
+                )}
+                style={
+                  isSelected
+                    ? {
+                        background:
+                          "linear-gradient(135deg, var(--color-primary), var(--color-accent))",
+                      }
+                    : undefined
+                }
+              >
+                {item.title}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Mobile-Only Device Switcher (Mobile vs Desktop Preview) */}
+        <div className="mt-5 flex items-center justify-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={() => setActiveDeviceTab("mobile")}
+            className={clsx(
+              "inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 text-xs font-medium transition-colors",
+              activeDeviceTab === "mobile"
+                ? "border-[var(--color-primary)] bg-[var(--color-surface-hover)] text-[var(--color-primary)]"
+                : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)]"
+            )}
+          >
+            <FiSmartphone className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t("mobileLabel")}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveDeviceTab("desktop")}
+            className={clsx(
+              "inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 text-xs font-medium transition-colors",
+              activeDeviceTab === "desktop"
+                ? "border-[var(--color-primary)] bg-[var(--color-surface-hover)] text-[var(--color-primary)]"
+                : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)]"
+            )}
+          >
+            <FiMonitor className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t("desktopLabel")}</span>
+          </button>
+        </div>
+
+        {/* Stage: Desktop Browser + Overlapping Mobile Device Frame */}
+        <div className="relative mx-auto mt-10 flex max-w-5xl flex-col items-center justify-center md:mt-12 md:flex-row md:items-end md:justify-center">
+          {/* Desktop Frame */}
+          <div
+            className={clsx(
+              "w-full max-w-3xl overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-xl transition-all duration-300",
+              activeDeviceTab === "mobile" ? "hidden md:block" : "block"
+            )}
+          >
+            {/* Browser Top Chrome */}
+            <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-surface-hover)]/80 px-4 py-2.5">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+              </div>
+
+              <div className="mx-3 flex-1 truncate rounded-[var(--radius-full)] border border-[var(--color-border)] bg-[var(--color-bg)]/80 px-3 py-1 text-center font-mono text-[11px] text-[var(--color-text-dim)]">
+                anushui.dev · {activeItem.title}
+              </div>
+
+              <span className="text-[10px] font-medium tracking-wider text-[var(--color-text-dim)] uppercase">
+                Desktop
+              </span>
+            </div>
+
+            {/* Desktop Viewport */}
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-bg)]">
+              {desktopSrc ? (
+                <img
+                  key={`desktop-${activeItem.id}`}
+                  src={desktopSrc}
+                  alt={`${activeItem.title} desktop view`}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top transition-opacity duration-300"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center text-xs text-[var(--color-text-muted)]">
+                  {activeItem.title}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile Phone Frame (Uses Dedicated Long-Scroll Mobile Screenshots) */}
+          <div
+            className={clsx(
+              "relative z-20 flex flex-col items-center md:-ml-16 md:translate-y-4 lg:-ml-20",
+              activeDeviceTab === "desktop" ? "hidden md:flex" : "flex"
+            )}
+          >
+            <div className="relative w-[240px] overflow-hidden rounded-[2rem] border-[6px] border-[var(--color-surface-hover)] bg-[var(--color-bg)] shadow-2xl ring-1 ring-[var(--color-border-accent)] sm:w-[260px]">
+              {/* Dynamic Island / Speaker Notch */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-2.5 left-1/2 z-20 h-4 w-20 -translate-x-1/2 rounded-full bg-black/85 ring-1 ring-white/10"
+              />
+
+              {/* Scrollable / Auto-Panning Mobile Screenshot Viewport */}
+              <div className="relative h-[470px] w-full overflow-y-auto overscroll-contain bg-[var(--color-bg)] sm:h-[510px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {mobileSrc ? (
+                  <img
+                    key={`mobile-${activeItem.id}`}
+                    src={mobileSrc}
+                    alt={`${activeItem.title} mobile view`}
+                    loading="lazy"
+                    decoding="async"
+                    className={clsx(
+                      "w-full object-cover object-top select-none",
+                      isAutoPanning && "mobile-screenshot-pan"
+                    )}
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center p-4 text-center text-xs text-[var(--color-text-muted)]">
+                    {activeItem.title}
+                  </div>
+                )}
+              </div>
+
+              {/* Bottom Home Indicator Bar */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-1.5 left-1/2 z-20 h-1 w-24 -translate-x-1/2 rounded-full bg-white/40 mix-blend-difference"
+              />
+            </div>
+
+            {/* Auto-Scroll Toggle Pill Under Phone */}
+            <button
+              type="button"
+              onClick={() => setIsAutoPanning((prev) => !prev)}
+              className="mt-3 inline-flex items-center gap-1.5 rounded-[var(--radius-full)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-[11px] font-medium text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-border-accent)] hover:text-[var(--color-text)]"
+            >
+              {isAutoPanning ? (
+                <>
+                  <FiPause className="h-3 w-3 text-[var(--color-primary)]" />
+                  <span>{t("pauseScroll")}</span>
+                </>
+              ) : (
+                <>
+                  <FiPlay className="h-3 w-3 text-[var(--color-primary)]" />
+                  <span>{t("autoScroll")}</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
       </div>
+
+      <style jsx>{`
+        .mobile-screenshot-pan {
+          animation: mobile-vertical-pan 16s ease-in-out infinite alternate;
+        }
+
+        .mobile-screenshot-pan:hover {
+          animation-play-state: paused;
+        }
+
+        @keyframes mobile-vertical-pan {
+          0%,
+          12% {
+            transform: translateY(0%);
+          }
+          88%,
+          100% {
+            transform: translateY(calc(-100% + 490px));
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .mobile-screenshot-pan {
+            animation: none;
+            transform: none;
+          }
+        }
+      `}</style>
     </section>
   );
 }
